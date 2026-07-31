@@ -1,0 +1,112 @@
+{
+  "questions": [
+    {
+      "id": "Q01",
+      "elapsed_seconds": 1.77,
+      "metrics": {
+        "answer_similarity": 0.75,
+        "evidence_page_precision": 0.0,
+        "evidence_page_recall": 0.0,
+        "evidence_sufficiency": 1.0
+      },
+      "prediction": {
+        "answer": "签名栏位完整。应签3处，实签3处，缺0处；项目单位意见、投资办意见、投资委审批意见均已完成。",
+        "reasoning": "三个需签字栏位均有手写签名且日期完整，符合预印占位不计规则",
+        "evidences": [
+          {
+            "page": 4,
+            "evidence": "《六安市城市建设项目任务审批表》中项目单位意见栏有手写签名“周XX”和日期“2017年7月10日”"
+          },
+          {
+            "page": 4,
+            "evidence": "《六安市城市建设项目任务审批表》中投资办意见栏有手写签名“孙XX”和日期“2017年7月18日”"
+          },
+          {
+            "page": 4,
+            "evidence": "《六安市城市建设项目任务审批表》中投资委审批意见栏有手写签名“孙XX”和日期“2017年7月28日”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q02",
+      "elapsed_seconds": 1.1,
+      "metrics": {
+        "answer_similarity": 0.0,
+        "evidence_page_precision": 1.0,
+        "evidence_page_recall": 1.0,
+        "evidence_sufficiency": 1.0
+      },
+      "prediction": {
+        "answer": "签名栏位不完整。应签4处，实签2处，缺2处；缺失项为：保管人确认区域签名、保管人确认区域捺印。",
+        "reasoning": "根据规则审计，提交人区域签名和捺印状态为存在，保管人区域签名和捺印因仅有预印占位文字且无实际填写/捺印被判定缺失。应填4项中实际存在2项，缺失2项",
+        "evidences": [
+          {
+            "page": 5,
+            "evidence": "《接受证据清单》中提交人确认区域有手写签名“周绍辉”和日期“2026年4月21日”"
+          },
+          {
+            "page": 5,
+            "evidence": "《接受证据清单》中提交人确认区域有红色指纹捺印"
+          },
+          {
+            "page": 5,
+            "evidence": "《接受证据清单》中保管人确认区域仅有预印“保管人”占位文字，无实际签名"
+          },
+          {
+            "page": 5,
+            "evidence": "《接受证据清单》中保管人确认区域无实际捺印"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q03",
+      "elapsed_seconds": 304.0,
+      "metrics": {
+        "answer_similarity": 0.4444,
+        "evidence_page_precision": 0.0,
+        "evidence_page_recall": 0.0,
+        "evidence_sufficiency": 1.0
+      },
+      "prediction": {
+        "answer": "盖章信息完整。应盖4处，实盖4处，缺0处；申报单位、乡镇政府意见、县减负办意见、县综改办审批意见均已完成。",
+        "reasoning": "四个应盖章区域均存在非预印的红色圆形公章，实际盖章数量与应盖章数量一致",
+        "evidences": [
+          {
+            "page": 1,
+            "evidence": "《平江县一事一议财政奖补项目申报审批表》中申报单位为：平江县牛和村村民委员会"
+          },
+          {
+            "page": 1,
+            "evidence": "《平江县一事一议财政奖补项目申报审批表》中乡镇政府意见为：长寿镇人民政府"
+          },
+          {
+            "page": 1,
+            "evidence": "《平江县一事一议财政奖补项目申报审批表》中县减负办意见为：平江县减轻农民负担工作领导小组办公室"
+          },
+          {
+            "page": 1,
+            "evidence": "《平江县一事一议财政奖补项目申报审批表》中县综改办审批意见为：平江县农村综合改革领导小组办公室"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q04",
+      "elapsed_seconds": 193.3,
+      "error": "页面判定没有返回候选页内的发现"
+    },
+    {
+      "id": "Q05",
+      "elapsed_seconds": 88.56,
+      "error": "模型 API 调用失败: <urlopen error [Errno 32] Broken pipe>"
+    }
+  ],
+  "summary": {
+    "answer_similarity": 0.3981,
+    "evidence_page_precision": 0.3333,
+    "evidence_page_recall": 0.3333,
+    "evidence_sufficiency": 1.0
+  }
+}

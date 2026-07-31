@@ -1,0 +1,7 @@
+path: /Users/zqz/Desktop/多模态融合推理/data/seal_yolo
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: seal

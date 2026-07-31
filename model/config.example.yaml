@@ -1,0 +1,24 @@
+provider:
+  # api | local. API is the supported default implementation.
+  mode: api
+  vlm:
+    base_url: ${VLM_BASE_URL}
+    model: ${VLM_MODEL}
+  llm:
+    base_url: ${LLM_BASE_URL}
+    model: ${LLM_MODEL}
+
+local_models:
+  vlm:
+    path: weights/vlm/Qwen2.5-VL-72B-Instruct
+    adapter: model.local_adapters.QwenVLAdapter
+  visual_retriever:
+    path: weights/retriever/colqwen2
+    adapter: model.local_adapters.ColQwenRetrieverAdapter
+  text_retriever:
+    path: weights/retriever/bge-m3
+  element_detector:
+    path: weights/detector/document-elements.pt
+    labels: [seal, signature, fingerprint, handwritten_text]
+    # Or deploy it as an HTTP service matching the contract in
+    # multimodal_reasoning/detectors.py and set ELEMENT_DETECTOR_URL.

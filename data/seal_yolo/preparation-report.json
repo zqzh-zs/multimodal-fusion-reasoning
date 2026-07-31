@@ -1,0 +1,17 @@
+{
+  "sources": [
+    "/Users/zqz/Desktop/多模态融合推理/seal-10000-1",
+    "/Users/zqz/Desktop/多模态融合推理/seal-10000-2"
+  ],
+  "output": "/Users/zqz/Desktop/多模态融合推理/data/seal_yolo",
+  "copy_images": false,
+  "seed": 42,
+  "grouped_by_original_document_id": true,
+  "images": {
+    "train": 14000,
+    "test": 2000,
+    "val": 4000
+  },
+  "malformed_filenames": [],
+  "invalid_boxes": []
+}

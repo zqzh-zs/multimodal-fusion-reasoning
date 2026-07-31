@@ -1,0 +1,11 @@
+# Install only the integrations you intend to enable.
+# OCR for image-only PDFs:
+paddlepaddle>=3.0.0
+paddleocr>=2.8.0
+# Required by PaddleOCR 3.x when --layout-engine ppstructure is enabled.
+paddlex[ocr]>=3.7.0
+
+# Optional model integrations.
+# docling>=2.0.0
+ultralytics>=8.3.0
+# sentence-transformers>=3.0.0

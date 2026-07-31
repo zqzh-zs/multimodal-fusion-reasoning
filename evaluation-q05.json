@@ -1,0 +1,34 @@
+{
+  "questions": [
+    {
+      "id": "Q05",
+      "elapsed_seconds": 212.74,
+      "metrics": {
+        "answer_similarity": 0.981,
+        "evidence_page_precision": 1.0,
+        "evidence_page_recall": 1.0,
+        "evidence_sufficiency": 1.0
+      },
+      "prediction": {
+        "answer": "{\"name\":\"刘凯\",\"resume\":[{\"position\":\"通江县委办公室干事\",\"time_range\":\"1980.09—1993.11\"},{\"position\":\"通江县委办公室秘书\",\"time_range\":\"1980.09—1993.11\"},{\"position\":\"通江县委办公室信息科副科长\",\"time_range\":\"1980.09—1993.11\"},{\"position\":\"通江县委办公室副主任\",\"time_range\":\"1993.11—1996.02\"},{\"position\":\"广纳区委副书记\",\"time_range\":\"1995.12—1996.02\"},{\"position\":\"通江县广纳区委书记\",\"time_range\":\"1996.02—1999.04\"},{\"position\":\"通江县委办公室主任\",\"time_range\":\"1999.04—2002.12\"},{\"position\":\"通江县委常委\",\"time_range\":\"2000.01—2006.11\"},{\"position\":\"通江县政府党组副书记\",\"time_range\":\"2002.12—2006.11\"},{\"position\":\"通江县政府副县长\",\"time_range\":\"2003.02—2006.11\"},{\"position\":\"诺水河风景名胜区管理处党委书记\",\"time_range\":\"2003.06—2004.04\"},{\"position\":\"诺水河风景名胜区管理处主任\",\"time_range\":\"2003.06—2004.04\"},{\"position\":\"南江县委常委\",\"time_range\":\"2006.11—2009.01\"},{\"position\":\"南江县政府副县长\",\"time_range\":\"2006.11—2009.01\"},{\"position\":\"中共南江县委副书记\",\"time_range\":\"2009.01—2011.10\"},{\"position\":\"南江县长\",\"time_range\":\"2009.01—2011.10\"},{\"position\":\"中共南江县委书记\",\"time_range\":\"2011.10—至今\"}]}",
+        "reasoning": "依据规则审计中normalized_resume的结构化数据，已按同一时间段分列多个职位并合并相同职位区间。材料第7页简历字段完整呈现所有任职信息，符合抽取要求。",
+        "evidences": [
+          {
+            "page": 7,
+            "evidence": "《干部任免审批表》中姓名栏为：刘凯。"
+          },
+          {
+            "page": 7,
+            "evidence": "《干部任免审批表》中简历字段显示：刘凯从1980.09—1993.11在通江县委办公室历任干事、秘书、信息科副科长等，至2011.10—至今任中共南江县委书记的任职情况"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "answer_similarity": 0.981,
+    "evidence_page_precision": 1.0,
+    "evidence_page_recall": 1.0,
+    "evidence_sufficiency": 1.0
+  }
+}

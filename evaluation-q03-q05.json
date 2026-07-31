@@ -1,0 +1,75 @@
+{
+  "questions": [
+    {
+      "id": "Q03",
+      "elapsed_seconds": 150.66,
+      "metrics": {
+        "answer_similarity": 0.4444,
+        "evidence_page_precision": 0.0,
+        "evidence_page_recall": 0.0,
+        "evidence_sufficiency": 1.0
+      },
+      "prediction": {
+        "answer": "盖章信息完整。应盖4处，实盖4处，缺0处；申报单位、乡镇政府意见、县减负办意见、县综改办审批意见均已完成。",
+        "reasoning": "根据规则审计结果，四个应盖章区域（申报单位、乡镇政府意见、县减负办意见、县综改办审批意见）的实际盖章状态均为存在，实际数量4处与应填数量4处一致。县综改办审批意见虽日期未填写，但预印占位文字不计入盖章缺失，印章本身已存在。",
+        "evidences": [
+          {
+            "page": 1,
+            "evidence": "《平江县一事一议财政奖补项目申报审批表》中申报单位字段为：红色圆形印章，内容为'平江县长寿镇村民委员会'，内有五角星，1枚；手写'同意申报'"
+          },
+          {
+            "page": 1,
+            "evidence": "《平江县一事一议财政奖补项目申报审批表》中乡镇政府意见字段为：红色圆形印章，内容为'平江县长寿镇人民政府'，内有五角星，1枚；手写'同意申报'；乡镇长签字及日期'2014年8月10日'"
+          },
+          {
+            "page": 1,
+            "evidence": "《平江县一事一议财政奖补项目申报审批表》中县减负办意见字段为：红色圆形印章，内容为'平江县农民负担监督管理办公室'，内有五角星，1枚；手写'同意申报'；日期'2014年10月22日'"
+          },
+          {
+            "page": 1,
+            "evidence": "《平江县一事一议财政奖补项目申报审批表》中县综改办审批意见字段为：红色圆形印章，内容为'平江县农村综合改革领导小组办公室'，内有五角星，1枚；日期预印'年 月 日'未填写"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q04",
+      "elapsed_seconds": 117.43,
+      "metrics": {
+        "answer_similarity": 0.25,
+        "evidence_page_precision": 1.0,
+        "evidence_page_recall": 1.0,
+        "evidence_sufficiency": 1.0
+      },
+      "prediction": {
+        "answer": "应填3处、实填2处、缺1处；缺失保管人日期，未全部满足完整年月日格式要求。",
+        "reasoning": "提交人日期和经办民警日期均含完整年月日，保管人日期仅存在预印占位文字未实际填写，故三处未全部满足要求。",
+        "evidences": [
+          {
+            "page": 5,
+            "evidence": "《接受证据清单》中提交人区域手写日期为：2016年4月21日"
+          },
+          {
+            "page": 5,
+            "evidence": "《接受证据清单》中保管人区域字段为：仅有预印“年 月 日”占位文字"
+          },
+          {
+            "page": 5,
+            "evidence": "《接受证据清单》中经办民警区域手写日期为：2026年04月21日"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q05",
+      "elapsed_seconds": 124.28,
+      "error": "The read operation timed out"
+    }
+  ],
+  "summary": {
+    "answer_similarity": 0.3472,
+    "evidence_page_precision": 0.5,
+    "evidence_page_recall": 0.5,
+    "evidence_sufficiency": 1.0
+  }
+}

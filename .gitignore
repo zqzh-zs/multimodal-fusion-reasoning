@@ -1,0 +1,20 @@
+# Local secrets and Python environments
+.env
+.venv/
+venv/
+env/
+.DS_Store
+.idea/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated training outputs and caches
+runs/
+*.cache
+
+# Large, locally generated source-image datasets
+seal-10000-1/
+seal-10000-2/
