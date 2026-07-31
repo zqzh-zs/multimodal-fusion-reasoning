@@ -153,7 +153,7 @@ HTTP 接口输入输出格式：
 
 ## 印章检测数据集
 
-印章检测模型使用本地准备的公开数据样本训练，数据目录为：
+印章检测模型使用 **DocBank Document Enhancement Dataset** 中准备的公开数据样本训练，数据目录为：
 
 ```text
 seal-10000-1/
@@ -195,7 +195,7 @@ python3 scripts/train_seal_detector.py \
 model/weights/detector/document-elements.pt
 ```
 
-完整图片和标签数据集不提交到 GitHub。仓库只保留数据配置、准备报告和处理/训练脚本，便于在遵守上游数据集许可证的前提下重新准备数据。使用数据集时应自行核对上游来源、许可证和再分发要求；不得将包含敏感信息的原始文档上传到公共仓库。
+完整图片和标签数据集不提交到 GitHub。仓库只保留数据配置、准备报告和处理/训练脚本，便于在遵守 DocBank Document Enhancement Dataset 上游许可证的前提下重新准备数据。使用数据集时应自行核对上游来源、许可证和再分发要求；不得将包含敏感信息的原始文档上传到公共仓库。
 
 ## 单题运行
 
