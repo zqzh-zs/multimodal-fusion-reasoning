@@ -10,7 +10,7 @@ from pathlib import Path
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("data/seal_yolo/data.yaml"))
+    parser.add_argument("--data", type=Path, default=Path("data/seal_yolo_10k_portable/data.yaml"))
     parser.add_argument("--model", default="model/weights/base/yolo11s.pt", help="Ultralytics model name or local checkpoint.")
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--imgsz", type=int, default=1280)

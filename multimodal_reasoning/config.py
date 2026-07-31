@@ -33,6 +33,10 @@ class Settings:
     embedding_api_key: str = ""
     embedding_model: str = ""
     detector_url: str = ""
+    detector_model_path: str = "model/weights/detector/document-elements.pt"
+    detector_confidence: float = 0.35
+    detector_imgsz: int = 960
+    detector_device: str = ""
     request_timeout_seconds: int = 120
     max_retries: int = 2
     enable_visual_rerank: bool = True
@@ -57,4 +61,27 @@ class Settings:
             embedding_api_key=os.getenv("EMBEDDING_API_KEY", ""),
             embedding_model=os.getenv("EMBEDDING_MODEL", ""),
             detector_url=os.getenv("ELEMENT_DETECTOR_URL", "").rstrip("/"),
+            detector_model_path=os.getenv(
+                "ELEMENT_DETECTOR_MODEL",
+                "model/weights/detector/document-elements.pt",
+            ),
+            detector_confidence=_float_env("ELEMENT_DETECTOR_CONF", 0.35, 0.0, 1.0),
+            detector_imgsz=_int_env("ELEMENT_DETECTOR_IMGSZ", 960, 320),
+            detector_device=os.getenv("ELEMENT_DETECTOR_DEVICE", "").strip(),
         )
+
+
+def _float_env(name: str, default: float, minimum: float, maximum: float) -> float:
+    try:
+        value = float(os.getenv(name, str(default)))
+    except ValueError:
+        return default
+    return min(maximum, max(minimum, value))
+
+
+def _int_env(name: str, default: int, minimum: int) -> int:
+    try:
+        value = int(os.getenv(name, str(default)))
+    except ValueError:
+        return default
+    return max(minimum, value)

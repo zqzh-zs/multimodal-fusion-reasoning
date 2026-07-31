@@ -21,8 +21,8 @@ VLM_MODEL=your-vision-model
 
 ## 本地模型模式
 
-可将 Qwen2.5-VL、ColQwen2/BGE、YOLO/RT-DETR 权重分别放在 `weights/vlm/`、`weights/retriever/`、`weights/detector/`。它们的运行时适配器在 `local_adapters.py` 中预留；启用前需要安装对应推理框架并实现该适配器。当前默认 API 路线可直接端到端运行，避免大权重下载和环境耦合。
+可将 Qwen2.5-VL、ColQwen2/BGE、YOLO/RT-DETR 权重分别放在 `weights/vlm/`、`weights/retriever/`、`weights/detector/`。当前 YOLO 印章权重会由主流程自动加载（文件存在且安装了 `ultralytics` 时），检测框作为 VLM 的交叉核验提示；YOLO 加载失败时自动回退 VLM。ColQwen2/BGE 仍保留在 `local_adapters.py` 中作为后续本地检索扩展。
 
-可选 API：配置 `EMBEDDING_*` 后启用 OpenAI 兼容 `/embeddings` 稠密文本检索；配置 `ELEMENT_DETECTOR_URL` 后调用自建的 YOLO/RT-DETR 检测服务。二者均不是主流程的必需项。
+可选 API：配置 `EMBEDDING_*` 后启用 OpenAI 兼容 `/embeddings` 稠密文本检索；配置 `ELEMENT_DETECTOR_URL` 后调用自建的 YOLO/RT-DETR 检测服务（优先于本地 YOLO）。本地 YOLO 和 HTTP 检测器都不是主流程的必需项，失败时由 VLM 继续完成判定。
 
 `model/config.example.yaml` 是部署清单，不承载密钥。

@@ -1,4 +1,5 @@
 from multimodal_reasoning.evaluation import score_prediction
+from multimodal_reasoning.detectors import ElementDetectorClient
 from multimodal_reasoning.evidence import EvidenceVerifier
 from multimodal_reasoning.layout import BasicLayoutParser, create_layout_parser
 from model.embedding_client import OpenAIEmbeddingClient
@@ -226,3 +227,35 @@ def test_embedding_client_batches_requests():
 
     client = BatchClient("url", "key", "model", batch_size=2)
     assert client.embed(["a", "bb", "ccc", "dddd", "eeeee"]) == [[1.0], [2.0], [3.0], [4.0], [5.0]]
+
+
+def test_local_detector_serializes_yolo_boxes(tmp_path):
+    class Boxes:
+        xyxy = type("Values", (), {"tolist": lambda self: [[1, 2, 30, 40]]})()
+        conf = type("Values", (), {"tolist": lambda self: [0.91]})()
+        cls = type("Values", (), {"tolist": lambda self: [0]})()
+
+    class Result:
+        boxes = Boxes()
+        names = {0: "seal"}
+
+    class FakeModel:
+        names = {0: "seal"}
+
+        def predict(self, **kwargs):
+            assert kwargs["conf"] == 0.35
+            return [Result()]
+
+    model_path = tmp_path / "weights.pt"
+    model_path.write_bytes(b"placeholder")
+    client = ElementDetectorClient(model_path=str(model_path))
+    client._model = FakeModel()
+    detections = client.detect([PageDocument(4, "unused.png")])
+    assert client.last_status == "local"
+    assert detections == [{
+        "page": 4,
+        "label": "seal",
+        "bbox": [1.0, 2.0, 30.0, 40.0],
+        "score": 0.91,
+        "source": "local_yolo",
+    }]

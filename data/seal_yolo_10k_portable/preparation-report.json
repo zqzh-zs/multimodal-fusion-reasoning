@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "seal": [
+      "seal-10000-1",
+      "seal-10000-2"
+    ],
+    "blank": "doc_img"
+  },
+  "output": "data/seal_yolo_10k_portable",
+  "seed": 42,
+  "storage_mode": "move",
+  "grouped_by_original_document_id": true,
+  "positive_document_groups": 2500,
+  "images": {
+    "train": 7090,
+    "test": 974,
+    "val": 1936
+  },
+  "class_distribution": {
+    "positive": 5000,
+    "negative": 5000
+  },
+  "invalid_boxes": []
+}

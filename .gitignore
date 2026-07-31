@@ -18,3 +18,5 @@ runs/
 # Large, locally generated source-image datasets
 seal-10000-1/
 seal-10000-2/
+data/seal_yolo_10k_portable/images/
+data/seal_yolo_10k_portable/labels/

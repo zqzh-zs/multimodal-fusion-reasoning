@@ -52,7 +52,14 @@ class DocumentReasoningPipeline:
         self.ingestor = PDFIngestor(dpi=settings.dpi, enable_paddle_ocr=settings.enable_paddle_ocr)
         self.basic_layout_parser = BasicLayoutParser()
         self.layout_parser = create_layout_parser(settings.layout_engine)
-        self.detector = ElementDetectorClient(settings.detector_url, settings.request_timeout_seconds)
+        self.detector = ElementDetectorClient(
+            endpoint=settings.detector_url,
+            timeout=settings.request_timeout_seconds,
+            model_path=settings.detector_model_path,
+            confidence=settings.detector_confidence,
+            imgsz=settings.detector_imgsz,
+            device=settings.detector_device,
+        )
         self.structurer = MaterialStructurer()
         self.material_classifier = MaterialClassifier(self.model)
         self.planner = QuestionPlanner(self.reasoner)
@@ -97,6 +104,10 @@ class DocumentReasoningPipeline:
             self.layout_parser.enrich(selected_pages, self._progress)
         self._progress(f"检索完成，选中 PDF 第 {[page.page_no for page in selected_pages]} 页；开始要素判定")
         detections = self.detector.detect(selected_pages)
+        if self.detector.last_status == "local":
+            self._progress(f"YOLO 印章检测完成，共发现 {len(detections)} 个候选框；VLM 负责语义复核")
+        elif self.detector.last_status == "fallback_vlm":
+            self._progress("YOLO 检测器不可用，回退 VLM 视觉判定")
         inspection = self._inspect(request.question, plan, selected_pages, detections)
         self._progress("要素判定完成；开始规则审计和结论汇总")
         audit = self.rule_engine.audit(request.question, plan, inspection)
@@ -109,7 +120,22 @@ class DocumentReasoningPipeline:
         if not output.evidences:
             raise RuntimeError("证据复核后没有保留可用证据")
         if self.settings.debug:
-            self._write_debug(run_dir, pages, materials, plan, agent_run.to_dict(), inspection, audit, self.verifier.last_report, output)
+            self._write_debug(
+                run_dir,
+                pages,
+                materials,
+                plan,
+                agent_run.to_dict(),
+                inspection,
+                audit,
+                self.verifier.last_report,
+                output,
+                {
+                    "status": self.detector.last_status,
+                    "error": self.detector.last_error,
+                    "detections": detections,
+                },
+            )
         self._progress("处理完成")
         return output
 
@@ -158,6 +184,8 @@ class DocumentReasoningPipeline:
 
     def _inspect_batch(self, question: str, plan: dict[str, Any], pages: list[Any], detections: list[dict[str, Any]]) -> dict[str, Any]:
         include_tables = plan.get("task_type") == "structured_extract" or any(word in question for word in ("表格", "清单", "履历", "职位"))
+        page_numbers = {page.page_no for page in pages}
+        batch_detections = [item for item in detections if item.get("page") in page_numbers]
         labels = [
             f"第{page.page_no}页，材料：{page.material_name or '未知'}，"
             f"OCR 摘要：{page.ocr_text[:1200]}"
@@ -167,7 +195,7 @@ class DocumentReasoningPipeline:
         prompt = INSPECTION_PROMPT.format(
             question=question,
             plan=json.dumps(plan, ensure_ascii=False),
-            detections=json.dumps(detections, ensure_ascii=False),
+            detections=json.dumps(batch_detections, ensure_ascii=False),
             pages="\n".join(labels),
         )
         payload = request_json(self.model, SYSTEM_PROMPT, prompt, [page.image_path for page in pages])
@@ -224,7 +252,7 @@ class DocumentReasoningPipeline:
         return path
 
     @staticmethod
-    def _write_debug(run_dir: Path, pages: list[Any], materials: list[Any], plan: dict[str, Any], agent_run: dict[str, Any], inspection: dict[str, Any], audit: dict[str, Any], verification: dict[str, Any], output: OutputResponse) -> None:
+    def _write_debug(run_dir: Path, pages: list[Any], materials: list[Any], plan: dict[str, Any], agent_run: dict[str, Any], inspection: dict[str, Any], audit: dict[str, Any], verification: dict[str, Any], output: OutputResponse, detector: dict[str, Any]) -> None:
         payload = {
             "pages": [
                 {
@@ -242,6 +270,7 @@ class DocumentReasoningPipeline:
             "inspection": inspection,
             "rule_audit": audit,
             "evidence_verification": verification,
+            "detector": detector,
             "output": output.to_dict(),
         }
         (run_dir / "debug.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
